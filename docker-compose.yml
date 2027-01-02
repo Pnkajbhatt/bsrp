@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bsrp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bsrp
+      POSTGRES_USER: ${DB_USERNAME:-bsrp_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change_me}
+    ports:
+      - "5433:5432"
+    volumes:
+      - bsrp_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-bsrp_user} -d bsrp"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  bsrp_pgdata:
